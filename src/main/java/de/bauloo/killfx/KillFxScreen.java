@@ -10,7 +10,7 @@ public final class KillFxScreen extends Screen {
     public KillFxScreen(){super(Text.literal("zR1erverse Kill Effect"));}
     @Override protected void init(){
         panelW=Math.min(720,width-36);panelH=Math.min(430,height-32);left=(width-panelW)/2;top=(height-panelH)/2;
-        addDrawableChild(ButtonWidget.builder(label(BaulooKillFx.CONFIG.enabled?"AN":"AUS"),b->{BaulooKillFx.CONFIG.enabled=!BaulooKillFx.CONFIG.enabled;b.setMessage(label(BaulooKillFx.CONFIG.enabled?"AN":"AUS"));save();}).dimensions(left+panelW-130,top+48,100,24).build());
+        var key = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.bauloo_kill_fx.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_M, KeyBinding.Category.create("zR1erverse Kill Effect")));
         addDrawableChild(ButtonWidget.builder(label("‹"),b->{BaulooKillFx.CONFIG.effect=Math.floorMod(BaulooKillFx.CONFIG.effect-1,4);save();}).dimensions(left+28,top+184,42,28).build());
         addDrawableChild(ButtonWidget.builder(label("›"),b->{BaulooKillFx.CONFIG.effect=(BaulooKillFx.CONFIG.effect+1)%4;save();}).dimensions(left+panelW-70,top+184,42,28).build());
         for(int i=0;i<COLORS.length;i++){final int index=i;addDrawableChild(ButtonWidget.builder(label("●"),b->{BaulooKillFx.CONFIG.color=COLORS[index];save();}).dimensions(left+42+i*55,top+292,42,30).build());}
