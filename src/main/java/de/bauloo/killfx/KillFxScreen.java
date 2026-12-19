@@ -21,7 +21,7 @@ public final class KillFxScreen extends Screen {
     private static Text label(String s){return Text.literal(s);} private static void save(){BaulooKillFx.CONFIG.save();}
     @Override public void render(DrawContext ctx,int mouseX,int mouseY,float delta){
         ctx.fill(0,0,width,height,0x663B3045);ctx.fill(left-1,top-1,left+panelW+1,top+panelH+1,0x66D9FAFF);ctx.fill(left,top,left+panelW,top+panelH,(BaulooKillFx.CONFIG.opacity<<24)|0x171923);ctx.fill(left,top,left+panelW,top+38,0xAA292633);
-        ctx.drawText(textRenderer,"BAULOO  /  KILL FX",left+18,top+14,0xFFFFFFFF,false);ctx.drawText(textRenderer,"DEIN EFFEKT",left+27,top+76,0xFFBFC8D8,false);ctx.fill(left+20,top+103,left+panelW-20,top+104,0x5577DFFF);ctx.fill(left+22,top+122,left+panelW-22,top+270,0x5531394A);
+        ctx.drawText(textRenderer,"zR1erverse Kill Effect",left+18,top+14,0xFFFFFFFF,false);ctx.drawText(textRenderer,"DEIN EFFEKT",left+27,top+76,0xFFBFC8D8,false);ctx.fill(left+20,top+103,left+panelW-20,top+104,0x5577DFFF);ctx.fill(left+22,top+122,left+panelW-22,top+270,0x5531394A);
         int c=0xFF000000|BaulooKillFx.CONFIG.color;for(int i=0;i<10;i++){double a=i*Math.PI/5;int x=left+panelW/2+(int)(Math.cos(a)*(50+(i%2)*13)),y=top+192+(int)(Math.sin(a)*(35+(i%2)*9));ctx.fill(x-3,y-3,x+3,y+3,c);}
         ctx.drawCenteredTextWithShadow(textRenderer,EFFECTS[BaulooKillFx.CONFIG.effect],left+panelW/2,top+174,0xFFFFFFFF);ctx.drawCenteredTextWithShadow(textRenderer,"VORSCHAU",left+panelW/2,top+236,0xFFCBD3E2);ctx.drawText(textRenderer,"FARBE",left+26,top+276,0xFFFFFFFF,false);ctx.drawText(textRenderer,"Deckkraft: "+BaulooKillFx.CONFIG.opacity+"/255",left+320,top+352,0xFFCBD3E2,false);
         super.render(ctx,mouseX,mouseY,delta);
