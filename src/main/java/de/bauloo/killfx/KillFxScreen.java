@@ -7,7 +7,7 @@ public final class KillFxScreen extends Screen {
     private static final String[] EFFECTS={"AURORA BURST","SOULFIRE","STAR SHATTER","PIXEL BLOOM"};
     private static final int[] COLORS={0x55D9FF,0xB66DFF,0xFF526F,0x67FFB2,0xFFFFFF,0xFFB84D};
     private int left,top,panelW,panelH;
-    public KillFxScreen(){super(Text.literal("Bauloo Kill FX"));}
+    public KillFxScreen(){super(Text.literal("zR1erverse Kill Effect"));}
     @Override protected void init(){
         panelW=Math.min(720,width-36);panelH=Math.min(430,height-32);left=(width-panelW)/2;top=(height-panelH)/2;
         addDrawableChild(ButtonWidget.builder(label(BaulooKillFx.CONFIG.enabled?"AN":"AUS"),b->{BaulooKillFx.CONFIG.enabled=!BaulooKillFx.CONFIG.enabled;b.setMessage(label(BaulooKillFx.CONFIG.enabled?"AN":"AUS"));save();}).dimensions(left+panelW-130,top+48,100,24).build());
