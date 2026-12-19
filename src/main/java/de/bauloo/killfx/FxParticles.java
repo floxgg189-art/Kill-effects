@@ -3,7 +3,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.math.random.Random;
-import org.joml.Vector3f;
 public final class FxParticles {
     public static void spawn(MinecraftClient client,double x,double y,double z) {
         var world=client.world; if(world==null||!BaulooKillFx.CONFIG.enabled)return;
