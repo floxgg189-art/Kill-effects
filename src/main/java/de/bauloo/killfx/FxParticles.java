@@ -9,7 +9,7 @@ public final class FxParticles {
         Random random=world.random; int rgb=BaulooKillFx.CONFIG.color;
        var dust = new DustParticleEffect(rgb, 1.25f);
         for(int i=0;i<32;i++) { double a=random.nextDouble()*Math.PI*2,r=0.3+random.nextDouble()*(BaulooKillFx.CONFIG.effect==2?0.9:0.55); double px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,py=y+random.nextDouble()*1.8,vx=Math.cos(a)*0.05,vz=Math.sin(a)*0.05,vy=0.04+random.nextDouble()*0.08;       
-            if(BaulooKillFx.CONFIG.effect!=0&&i%2==0)world.addParticleClient(dust,(dust,px,py,pz,vx,vy,vz);
+           if(BaulooKillFx.CONFIG.effect!=0&&i%2==0)world.addParticleClient(dust,px,py,pz,vx,vy,vz);
         }
     }
 }
