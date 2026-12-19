@@ -11,7 +11,7 @@ public final class BaulooKillFx implements ClientModInitializer {
     public static final Config CONFIG = new Config();
     @Override public void onInitializeClient() {
         CONFIG.load();
-        var key = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.bauloo_kill_fx.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_M, KeyBinding.Category.create("zR1erverse Kill Effect")));
+      var key = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.bauloo_kill_fx.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_M, KeyBinding.Category.create(Identifier.of("bauloo_kill_fx", "main"))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> { while (key.wasPressed()) client.setScreen(new KillFxScreen()); });
     }
 }
